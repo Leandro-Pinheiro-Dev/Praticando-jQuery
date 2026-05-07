@@ -1,0 +1,96 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Poppins, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  display: flex;
+}
+
+/* ===== MENU ===== */
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background: #020617;
+  padding: 30px;
+  position: fixed;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #22c55e;
+  margin-bottom: 25px;
+}
+
+.sidebar a {
+  display: block;
+  color: #94a3b8;
+  text-decoration: none;
+  margin: 12px 0;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  color: #22c55e;
+}
+
+/* ===== CONTEUDO ===== */
+.content {
+  margin-left: 250px;
+  padding: 40px;
+  width: 100%;
+}
+
+.card {
+  background: #111827;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== TITULO GRADIENT ===== */
+h1 {
+  font-size: 38px;
+  background: linear-gradient(90deg, #22c55e, #06b6d4);
+  background-clip: text; /* padrão */
+  -webkit-background-clip: text; /* compatibilidade */
+  color: transparent;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+/* ===== BOTÕES ===== */
+button {
+  background: linear-gradient(90deg, #22c55e, #06b6d4);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* ===== INPUT ===== */
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 10px;
+}

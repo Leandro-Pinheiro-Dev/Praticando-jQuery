@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <!-- Define padrão de acentuação -->
+    <meta charset="UTF-8" />
+
+    <!-- Responsividade para celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Guia de JavaScript</title>
+
+    <!-- Fonte importada do Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* RESET CSS → remove espaçamentos padrão do navegador */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Estilo geral da página */
+      body {
+        font-family: Poppins;
+        background: #0f172a; /* cor de fundo escura */
+        color: white;
+        display: flex; /* layout em linha (menu + conteúdo lado a lado) */
+      }
+
+      /* ===== MENU LATERAL ===== */
+      .sidebar {
+        width: 260px;
+        height: 100vh; /* altura total da tela */
+        background: #020617;
+        padding: 30px;
+        position: fixed; /* fica fixo ao rolar a página */
+      }
+
+      /* Logo do menu */
+      .logo {
+        color: #22c55e;
+        font-size: 22px;
+        margin-bottom: 25px;
+        font-weight: bold;
+      }
+
+      /* Links do menu */
+      .sidebar a {
+        display: block;
+        color: #cbd5e1;
+        text-decoration: none;
+        margin: 12px 0;
+        transition: 0.3s;
+      }
+
+      /* Efeito ao passar o mouse */
+      .sidebar a:hover {
+        color: #22c55e;
+      }
+
+      /* ===== ÁREA DE CONTEÚDO ===== */
+      .content {
+        margin-left: 260px; /* espaço do menu lateral */
+        padding: 40px;
+        width: 100%;
+      }
+
+      /* Cada bloco de conteúdo */
+      section {
+        background: #111827;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Título principal com efeito degradê */
+      h1 {
+        font-size: 38px;
+        background: linear-gradient(90deg, #22c55e, #06b6d4);
+        background-clip: text;
+        -webkit-background-clip: text; /* compatibilidade navegadores */
+        color: transparent; /* mostra apenas o degradê */
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        color: #38bdf8;
+        margin-bottom: 10px;
+      }
+
+      p {
+        color: #cbd5e1;
+        margin-bottom: 10px;
+      }
+
+      /* Botões estilizados */
+      button {
+        background: linear-gradient(90deg, #22c55e, #06b6d4);
+        border: none;
+        padding: 10px 18px;
+        border-radius: 10px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      /* Campo de texto */
+      input {
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        margin-top: 10px;
+      }
+    </style>
+
+    <script>
+      /* ===== FUNÇÃO DOM =====
+         Altera o texto do título principal */
+      function alterarTitulo() {
+        const titulo = document.getElementById("titulo");
+
+        // altera o texto
+        titulo.innerHTML = "Título alterado via JS 🔥";
+
+        // altera a cor
+        titulo.style.color = "#ff0000";
+      }
+
+      /* ===== CAPTURAR TEXTO DO INPUT =====
+         Pega o valor digitado e mostra no alert */
+      function capturarTexto() {
+        let valor = document.getElementById("campoTexto").value;
+        alert("Você digitou: " + valor);
+      }
+
+      /* ===== VARIÁVEIS =====
+         Demonstra tipos de variáveis */
+      function variaveis() {
+        let nome = "Leandro"; // string
+        let idade = 29; // número
+        let estuda = true; // booleano
+        alert(`${nome} - ${idade} anos - Estuda? ${estuda}`);
+      }
+
+      /* ===== OPERADORES =====
+         Demonstra matemáticos, relacionais e lógicos */
+      function operadores() {
+        let a = 10;
+        let b = 5;
+
+        let resultado =
+          "Operadores Matemáticos:\n" +
+          `10 + 5 = ${a + b}\n` +
+          `10 - 5 = ${a - b}\n` +
+          `10 * 5 = ${a * b}\n` +
+          `10 / 5 = ${a / b}\n\n` +
+          "Operadores Relacionais:\n" +
+          `10 > 5 = ${a > b}\n` +
+          `10 < 5 = ${a < b}\n` +
+          `10 == 5 = ${a == b}\n` +
+          `10 != 5 = ${a != b}\n\n` +
+          "Operadores Lógicos:\n" +
+          `(10 > 5 && 5 > 2) = ${a > b && b > 2}\n` +
+          `(10 > 5 || 5 < 2) = ${a > b || b < 2}\n` +
+          `!(10 > 5) = ${!(a > b)}`;
+
+        alert(resultado);
+      }
+
+      /* ===== STRINGS =====
+         Converte texto para MAIÚSCULO */
+      function strings() {
+        let texto = "javascript";
+        alert(texto.toUpperCase());
+      }
+
+      /* ===== ARRAYS =====
+         Cria lista e junta com join() */
+      function arrayDemo() {
+        let cursos = ["HTML", "CSS", "JavaScript", "React"];
+        alert("Cursos: " + cursos.join(", "));
+      }
+
+      /* ===== LOOP FOR =====
+         Conta de 1 até 5 */
+      function loopDemo() {
+        let texto = "";
+        for (let i = 1; i <= 5; i++) {
+          texto += i + " ";
+        }
+        alert("Loop: " + texto);
+      }
+
+      /* ===== OBJETOS =====
+         Objeto com propriedades */
+      function objetoDemo() {
+        let aluno = { nome: "Leandro", curso: "JS", idade: 30 };
+        alert(aluno.nome + " estuda " + aluno.curso);
+      }
+
+      /* ===== TIMER =====
+         Atualiza contador a cada 1 segundo */
+      function iniciarContador() {
+        let n = 0;
+        setInterval(() => {
+          document.getElementById("contador").innerHTML = n++;
+        }, 1000);
+      }
+    </script>
+  </head>
+
+  <!-- onload executa função ao abrir a página -->
+  <body onload="iniciarContador()">
+    <!-- MENU -->
+    <div class="sidebar">
+      <div class="logo">📚 Dev Guide</div>
+      <a href="index.html">JavaScript</a>
+      <a href="jquery.html">jQuery</a>
+    </div>
+
+    <div class="content">
+      <!-- Título principal -->
+      <h1 id="titulo">Guia de JavaScript</h1>
+
+      <!-- DOM -->
+      <section>
+        <h2>🌐 DOM</h2>
+        <p>Manipular elementos da página via JS.</p>
+        <button onclick="alterarTitulo()">Alterar título</button>
+      </section>
+
+      <!-- INPUT -->
+      <section>
+        <h2>⌨ Inputs</h2>
+        <input id="campoTexto" placeholder="Digite algo" />
+        <br />
+        <button onclick="capturarTexto()">Capturar texto</button>
+      </section>
+
+      <!-- BOTÕES QUE CHAMAM AS FUNÇÕES -->
+      <section>
+        <h2>📦 Variáveis</h2>
+        <button onclick="variaveis()">Testar</button>
+      </section>
+      <section>
+        <h2>🔢 Operadores</h2>
+        <button onclick="operadores()">Testar</button>
+      </section>
+      <section>
+        <h2>🔤 Strings</h2>
+        <button onclick="strings()">Testar</button>
+      </section>
+      <section>
+        <h2>📚 Arrays</h2>
+        <button onclick="arrayDemo()">Mostrar array</button>
+      </section>
+      <section>
+        <h2>🔁 Loops</h2>
+        <button onclick="loopDemo()">Executar loop</button>
+      </section>
+      <section>
+        <h2>🧠 Objetos</h2>
+        <button onclick="objetoDemo()">Mostrar objeto</button>
+      </section>
+
+      <!-- CONTADOR -->
+      <section>
+        <h2>⏱ Timer JS</h2>
+        <p>Contador em tempo real:</p>
+        <h2 id="contador">0</h2>
+      </section>
+
+      <!-- BOTÃO DE NAVEGAÇÃO -->
+      <section>
+        <h2>👉 Próximo passo</h2>
+        <p>Agora vamos aprender jQuery 😎</p>
+        <button onclick="location.href = 'jquery.html'">
+          Ir para página jQuery
+        </button>
+      </section>
+    </div>
+  </body>
+</html>
